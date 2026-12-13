@@ -200,6 +200,8 @@ struct Artwork {
         defer { g.restoreGState() }
         if framed && frame.style >= 0 {
             let l = layout
+            // In the editor, this context includes the surrounding canvas and inspector.
+            g.clip(to: CGRect(origin: .zero, size: l.size))
             let colors = frame.colors.map { NSColor(rgb: $0).cgColor } as CFArray
             if let gradient = CGGradient(
                 colorsSpace: CGColorSpace(name: CGColorSpace.sRGB), colors: colors, locations: nil)

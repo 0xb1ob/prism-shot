@@ -4,6 +4,7 @@ struct CanvasHost: NSViewRepresentable {
     @ObservedObject var model: EditorModel
     func makeNSView(context: Context) -> DrawingBoard {
         let v = DrawingBoard()
+        v.clipsToBounds = true
         v.model = model
         model.board = v
         v.registerForDraggedTypes([.fileURL, .png, .tiff])

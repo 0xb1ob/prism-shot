@@ -133,6 +133,23 @@ final class Tests: XCTestCase {
         XCTAssertEqual(restored.marks.last?.tool, .cover)
         XCTAssertEqual(try Media.encode(XCTUnwrap(restored.rendered())), try Media.encode(hidden))
     }
+    func testFrameGradientStaysInsideArtworkOnLargerCanvas() throws {
+        var art = Artwork(base: try bitmap(300, 140))
+        art.frame.style = 0
+        art.frame.shadow = false
+        let canvas = try XCTUnwrap(
+            Artwork.bitmap(CGSize(width: 500, height: 380)) { ctx in
+                ctx.clear(CGRect(x: 0, y: 0, width: 500, height: 380))
+                ctx.translateBy(x: 70, y: 90)
+                art.draw(in: ctx)
+            })
+        let pixels = NSBitmapImageRep(cgImage: canvas)
+        XCTAssertEqual(pixels.colorAt(x: 75, y: 95)?.alphaComponent, 1)
+        for (x, y) in [(250, 60), (230, 270), (58, 152), (420, 160)] {
+            XCTAssertEqual(pixels.colorAt(x: x, y: y)?.alphaComponent, 0, "Gradient escaped at \(x), \(y)")
+        }
+    }
+
     func testBackgroundAndImageTypes() throws {
         let image = try bitmap(300, 140)
         var art = Artwork(base: image)
