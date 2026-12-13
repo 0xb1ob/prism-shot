@@ -7,6 +7,7 @@ swift build -c "$config"
 app="dist/PrismShot.app"
 mkdir -p "$app/Contents/"{MacOS,Resources}
 cp Resources/Info.plist "$app/Contents/"
+cp LICENSE "$app/Contents/Resources/LICENSE"
 cp ".build/$config/PrismShot" "$app/Contents/MacOS/"
 if [[ ! -f .build/PrismShot.icns || Scripts/Icon.swift -nt .build/PrismShot.icns ]]; then
   mkdir -p .build/PrismShot.iconset

@@ -1,0 +1,19 @@
+name: Feature request
+description: Suggest a change to a capture or editing workflow.
+title: "[Feature] "
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: need
+    attributes:
+      label: What are you trying to do?
+      description: Describe the current workflow and where it falls short. Use synthetic examples only.
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: What would improve it?
+      description: Include expected behavior and any workarounds you have tried.
+    validations:
+      required: true

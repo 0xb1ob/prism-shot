@@ -1,0 +1,45 @@
+name: Bug report
+description: Report a reproducible problem with PrismShot.
+title: "[Bug] "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Use invented text and images. Keep private captures, project files, logs and clipboard contents out of this report. For sensitive problems, see [Security](https://github.com/0xb1ob/prism-shot/blob/main/SECURITY.md).
+  - type: input
+    id: environment
+    attributes:
+      label: PrismShot build, macOS version and Mac model
+      placeholder: "1.2.1 (4), macOS 15.2, Apple silicon, Retina display"
+    validations:
+      required: true
+  - type: dropdown
+    id: area
+    attributes:
+      label: Affected feature
+      options:
+        - Area, window or screen capture
+        - OCR, QR or search
+        - Scrolling capture
+        - Recording, audio or trim
+        - Quick Access, clipboard or history
+        - Editor or export
+        - Permissions, installation or login
+        - Other
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      description: Include the shortcut or menu path. For OCR, give an invented example and its language.
+    validations:
+      required: true
+  - type: textarea
+    id: outcome
+    attributes:
+      label: What happened and what did you expect?
+      description: Include any visible error and whether it happens every time.
+    validations:
+      required: true

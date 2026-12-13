@@ -6,3 +6,11 @@ xcuserdata/
 *.xcuserstate
 *.p12
 *.mobileprovision
+*.p8
+*.pem
+*.key
+*.cer
+*.provisionprofile
+.env
+.env.*
+*.prismshot
